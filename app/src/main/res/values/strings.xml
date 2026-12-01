@@ -127,4 +127,74 @@
     <string name="delete_title">Delete recipe?</string>
     <string name="delete_message">“%1$s” will be permanently deleted. This can\'t be undone.</string>
     <string name="home_welcome">Welcome to MealMate</string>
+
+    <!-- Home dashboard -->
+    <string name="home_tagline">Your Taste, Your Vibe.</string>
+    <string name="home_name_fallback">Foodie</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_notifications_unread">Notifications, you have unread notifications</string>
+    <string name="home_search_hint">Search</string>
+    <string name="home_ai_title">The AI Assistant</string>
+    <string name="home_ai_subtitle">What are we doing today?</string>
+    <string name="home_cook_at_home">COOK AT HOME</string>
+    <string name="home_or">or</string>
+    <string name="home_create">CREATE</string>
+    <string name="home_tracker_title">Meal Tracker &amp; Budget</string>
+    <string name="home_budget_left">Budget Left: %1$s</string>
+    <string name="home_diet_score">Diet Score: %1$s</string>
+    <string name="home_foods_title">Foods you might like!</string>
+    <string name="home_foods_empty">No foods found</string>
+    <string name="cd_star_rating">%1$d out of 5 stars</string>
+    <plurals name="review_count">
+        <item quantity="one">(%d review)</item>
+        <item quantity="other">(%d reviews)</item>
+    </plurals>
+    <string name="home_foodcast_title">FoodCast Livestreams</string>
+    <string name="home_foodcast_subtitle">Live Cooking Now</string>
+    <string name="home_live_badge">LIVE</string>
+
+    <!-- Bottom navigation -->
+    <string name="tab_home">Home</string>
+    <string name="tab_recipes">Recipes</string>
+    <string name="tab_foodcast">FoodCast</string>
+    <string name="tab_meal_tracker">Meal Tracker</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Recipe catalog -->
+    <string name="recipes_search_hint">Search recipes</string>
+    <string name="recipes_none_found">No recipes found</string>
+    <string name="recipes_cook_title">Cook at Home</string>
+    <string name="recipes_cook_subtitle">Recipes you can make with your budget</string>
+    <string name="cd_show_all_recipes">Close and show all recipes</string>
+    <string name="category_all">All</string>
+    <string name="category_breakfast">Breakfast</string>
+    <string name="category_lunch">Lunch</string>
+    <string name="category_dinner">Dinner</string>
+    <string name="category_budget">Budget-friendly</string>
+    <string name="category_healthy">Healthy</string>
+    <string name="cd_save_recipe">Save recipe</string>
+    <string name="cd_unsave_recipe">Remove from saved recipes</string>
+    <string name="cd_rating">Rated %1$s out of 5</string>
+    <string name="recipe_minutes">%1$d min</string>
+    <plurals name="recipe_servings">
+        <item quantity="one">%d serving</item>
+        <item quantity="other">%d servings</item>
+    </plurals>
+    <string name="recipe_servings_label">Servings</string>
+    <string name="cd_fewer_servings">Fewer servings</string>
+    <string name="cd_more_servings">More servings</string>
+    <string name="recipe_to_taste">%1$s, to taste</string>
+    <string name="recipe_reviews">Reviews</string>
+    <string name="recipe_add_to_tracker">Add to Meal Tracker</string>
+    <string name="recipe_added_to_tracker">Added to today\'s meals</string>
+    <string name="recipe_start_cooking">Start Cooking</string>
+    <string name="cooking_step_of">Step %1$d of %2$d</string>
+    <string name="cooking_previous">Previous</string>
+    <string name="cooking_next">Next</string>
+    <string name="cooking_finish">Finish</string>
+    <string name="cd_close_cooking">Close cooking mode</string>
+
+    <!-- Placeholder screens -->
+    <string name="title_notifications">Notifications</string>
+    <string name="title_create_post">Create</string>
 </resources>

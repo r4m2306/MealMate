@@ -23,3 +23,8 @@ val BackgroundDark = Color(0xFF181A18)
 val SurfaceDark = Color(0xFF232623)
 val InputFieldDark = Color(0xFF3A3D3A)
 val OnDark = Color(0xFFE6E6E6)
+
+// Home screen
+val HomeBackgroundLight = Color(0xFFF2F3F2)
+val StarAmber = Color(0xFFF2B33D)
+val LiveRed = Color(0xFFD93A3A)

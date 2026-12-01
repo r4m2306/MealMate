@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CloudOff
@@ -54,12 +55,13 @@ import com.ram.mealmate.ui.theme.BrownAccent
 import com.ram.mealmate.ui.theme.MealMateTheme
 import com.ram.mealmate.ui.util.formatCost
 
-/** Home = the signed-in user's recipe list (Read). */
+/** The signed-in user's own recipe list (Read). */
 @Composable
 fun HomeScreen(
     onAddRecipe: () -> Unit,
     onRecipeClick: (String) -> Unit,
     onLoggedOut: () -> Unit,
+    onBack: (() -> Unit)? = null,
     viewModel: HomeViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -73,6 +75,7 @@ fun HomeScreen(
             viewModel.logout()
             onLoggedOut()
         },
+        onBack = onBack,
     )
 }
 
@@ -85,6 +88,7 @@ fun HomeContent(
     onRecipeClick: (String) -> Unit,
     onRetry: () -> Unit,
     onLogout: () -> Unit,
+    onBack: (() -> Unit)? = null,
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -102,6 +106,16 @@ fun HomeContent(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                },
+                navigationIcon = {
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            Icon(
+                                Icons.AutoMirrored.Outlined.ArrowBack,
+                                contentDescription = stringResource(R.string.action_back),
+                            )
+                        }
                     }
                 },
                 actions = {
