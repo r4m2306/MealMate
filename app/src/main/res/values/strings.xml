@@ -1,0 +1,130 @@
+<resources>
+    <string name="app_name">MealMate</string>
+    <string name="cd_logo">MealMate logo</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title_1">Discover meals made for you</string>
+    <string name="onboarding_subtitle_1">Get personalized food ideas based on your cravings and mood.</string>
+    <string name="onboarding_title_2">Smart recommendations you\'ll love</string>
+    <string name="onboarding_subtitle_2">We suggest meals based on your taste, budget, and lifestyle.</string>
+    <string name="onboarding_title_3">FoodCast Live</string>
+    <string name="onboarding_subtitle_3">Explore cooking tips, food reviews, and creator livestreams.</string>
+    <string name="onboarding_title_4">Track Your Meals</string>
+    <string name="onboarding_subtitle_4">Log what you eat and monitor your daily progress.</string>
+    <string name="onboarding_title_5">Create your own recipes</string>
+    <string name="onboarding_subtitle_5">Save your ideas and share them with other food lovers.</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+
+    <!-- Auth: shared -->
+    <string name="label_email">Email address</string>
+    <string name="label_password">Password</string>
+    <string name="hint_email">Enter your email</string>
+    <string name="hint_password">Enter your password</string>
+    <string name="cd_show_password">Show password</string>
+    <string name="cd_hide_password">Hide password</string>
+    <string name="or_continue_with">Or continue with</string>
+    <string name="social_facebook">Facebook</string>
+    <string name="social_email">Email</string>
+
+    <!-- Login -->
+    <string name="login_title">Mealmate</string>
+    <string name="login_tagline">Your smart partner in every meal</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="login_button">Login</string>
+    <string name="no_account_prompt">Don\'t have an account? </string>
+    <string name="sign_up_link">Sign up</string>
+
+    <!-- Sign up -->
+    <string name="signup_title">Join Mealmate</string>
+    <string name="signup_subtitle">Start your journey to smarter, better meals</string>
+    <string name="label_full_name">Full name</string>
+    <string name="label_email_short">Email</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="hint_full_name">Enter your full name</string>
+    <string name="hint_confirm_password">Re-enter your password</string>
+    <string name="terms_agreement">I agree to the Terms of Service and Privacy Policy</string>
+    <string name="signup_button">Sign up</string>
+
+    <!-- Validation -->
+    <string name="error_name_required">Please enter your full name</string>
+    <string name="error_email_invalid">Enter a valid email address</string>
+    <string name="error_password_short">Password must be at least 8 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_terms_required">You must accept the Terms of Service and Privacy Policy</string>
+
+    <!-- Auth / Firebase errors -->
+    <string name="error_wrong_credentials">Incorrect email or password. Please try again.</string>
+    <string name="error_user_not_found">No account found with this email.</string>
+    <string name="error_user_disabled">This account has been disabled.</string>
+    <string name="error_email_in_use">This email is already registered. Try logging in instead.</string>
+    <string name="error_weak_password">That password is too weak. Try a longer one.</string>
+    <string name="error_too_many_requests">Too many attempts. Please wait a moment and try again.</string>
+    <string name="error_network">No internet connection. Check your connection and try again.</string>
+    <string name="error_permission_denied">You don\'t have permission to do that. Please log in again.</string>
+    <string name="error_recipe_not_found">This recipe no longer exists.</string>
+    <string name="error_generic">Something went wrong. Please try again.</string>
+
+    <!-- Forgot password -->
+    <string name="reset_title">Reset password</string>
+    <string name="reset_message">Enter your email and we\'ll send you a link to reset your password.</string>
+    <string name="reset_send">Send link</string>
+    <string name="reset_sent">If an account exists for %1$s, a reset link is on its way. Check your inbox (and spam folder).</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+
+    <!-- Home / recipe list -->
+    <string name="action_logout">Log out</string>
+    <string name="home_title">My Recipes</string>
+    <string name="home_greeting">What are we cooking today?</string>
+    <string name="home_greeting_name">Hi %1$s, what are we cooking today?</string>
+    <string name="recipes_empty_title">No recipes yet</string>
+    <string name="recipes_empty_body">Save your favourite meals here. Tap + to add your first recipe.</string>
+    <string name="recipes_error_title">Couldn\'t load recipes</string>
+    <plurals name="ingredient_count">
+        <item quantity="one">%d ingredient</item>
+        <item quantity="other">%d ingredients</item>
+    </plurals>
+    <plurals name="step_count">
+        <item quantity="one">%d step</item>
+        <item quantity="other">%d steps</item>
+    </plurals>
+
+    <!-- Recipe actions -->
+    <string name="action_add_recipe">Add recipe</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_changes">Save changes</string>
+    <string name="action_edit">Edit recipe</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_back">Back</string>
+    <string name="action_retry">Try again</string>
+
+    <!-- Recipe detail -->
+    <string name="detail_estimated_cost">Est. cost %1$s</string>
+    <string name="detail_created_on">Added %1$s</string>
+
+    <!-- Recipe editor -->
+    <string name="editor_title_add">New recipe</string>
+    <string name="editor_title_edit">Edit recipe</string>
+    <string name="label_recipe_title">Title</string>
+    <string name="hint_recipe_title">e.g. Chicken Adobo</string>
+    <string name="label_ingredients">Ingredients</string>
+    <string name="hint_ingredients">1 kg chicken\n1/2 cup soy sauce</string>
+    <string name="label_steps">Steps</string>
+    <string name="hint_steps">Marinate the chicken\nSimmer for 30 minutes</string>
+    <string name="helper_one_per_line">One per line</string>
+    <string name="label_estimated_cost">Estimated cost</string>
+    <string name="hint_estimated_cost">e.g. 250</string>
+    <string name="label_mood">Mood</string>
+    <string name="error_title_required">Please enter a title</string>
+    <string name="error_title_long">Title must be at most %1$d characters</string>
+    <string name="error_ingredients_required">Add at least one ingredient</string>
+    <string name="error_steps_required">Add at least one step</string>
+    <string name="error_cost_invalid">Enter a valid cost (0 or more)</string>
+    <string name="error_mood_required">Pick a mood</string>
+
+    <!-- Delete dialog -->
+    <string name="delete_title">Delete recipe?</string>
+    <string name="delete_message">“%1$s” will be permanently deleted. This can\'t be undone.</string>
+    <string name="home_welcome">Welcome to MealMate</string>
+</resources>
