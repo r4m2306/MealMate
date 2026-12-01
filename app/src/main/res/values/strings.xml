@@ -31,6 +31,9 @@
     <string name="login_title">Mealmate</string>
     <string name="login_tagline">Your smart partner in every meal</string>
     <string name="forgot_password">Forgot password?</string>
+    <string name="remember_me">Remember me</string>
+    <string name="login_continue_as">Continue as</string>
+    <string name="cd_forget_account">Forget this account</string>
     <string name="login_button">Login</string>
     <string name="no_account_prompt">Don\'t have an account? </string>
     <string name="sign_up_link">Sign up</string>
@@ -194,7 +197,130 @@
     <string name="cooking_finish">Finish</string>
     <string name="cd_close_cooking">Close cooking mode</string>
 
+    <!-- FoodCast -->
+    <string name="foodcast_tab_live">Live</string>
+    <string name="foodcast_tab_community">Community</string>
+    <string name="foodcast_live_now">Live Now</string>
+    <string name="foodcast_upcoming">Upcoming</string>
+    <string name="foodcast_no_live">No live streams in this category</string>
+    <string name="foodcast_no_upcoming">No upcoming streams in this category</string>
+    <string name="foodcast_remind_me">Remind me</string>
+    <string name="foodcast_reminder_set">Reminder on</string>
+    <string name="foodcast_just_now">Just now</string>
+    <string name="foodcast_category_quick">Quick meals</string>
+    <string name="foodcast_category_budget">Budget</string>
+    <string name="foodcast_category_baking">Baking</string>
+    <string name="foodcast_category_filipino">Filipino</string>
+    <string name="foodcast_category_healthy">Healthy</string>
+    <string name="cd_create_post">Create post</string>
+    <plurals name="cd_viewers">
+        <item quantity="one">%d viewer</item>
+        <item quantity="other">%d viewers</item>
+    </plurals>
+    <plurals name="cd_like_post">
+        <item quantity="one">Like, %d like</item>
+        <item quantity="other">Like, %d likes</item>
+    </plurals>
+    <plurals name="cd_comments">
+        <item quantity="one">%d comment</item>
+        <item quantity="other">%d comments</item>
+    </plurals>
+    <string name="live_follow">Follow</string>
+    <string name="live_following">Following</string>
+    <string name="live_chat_hint">Say something…</string>
+    <string name="live_you">You</string>
+    <string name="live_unavailable">This stream isn\'t available anymore</string>
+    <string name="cd_live_close">Leave stream</string>
+    <string name="cd_live_send">Send message</string>
+    <string name="cd_live_heart">Send a heart</string>
+    <string name="title_create_post">Create post</string>
+    <string name="create_caption">Caption</string>
+    <string name="create_caption_hint">What did you cook?</string>
+    <string name="create_tags">Tags</string>
+    <string name="create_tags_hint">pasta, budget</string>
+    <string name="create_add_photo">Add a photo</string>
+    <string name="create_change_photo">Change photo</string>
+    <string name="cd_remove_photo">Remove photo</string>
+    <string name="create_post">Post</string>
+    <string name="create_posted">Posted to Community</string>
+
+    <!-- Meal tracker -->
+    <string name="tracker_budget">Budget</string>
+    <string name="tracker_daily">Daily</string>
+    <string name="tracker_weekly">Weekly</string>
+    <string name="tracker_spent">Spent</string>
+    <string name="tracker_left">Left</string>
+    <string name="tracker_on_track">On track</string>
+    <string name="tracker_running_low">Running low</string>
+    <string name="tracker_almost_gone">Almost gone</string>
+    <string name="tracker_over_by">Over budget by %1$s</string>
+    <string name="tracker_edit_budget">Edit budget</string>
+    <string name="tracker_daily_budget">Daily budget (₱)</string>
+    <string name="tracker_weekly_budget">Weekly budget (₱)</string>
+    <string name="tracker_per_day">%1$s per day</string>
+    <string name="tracker_per_week">%1$s per week</string>
+    <string name="tracker_diet_score">Diet Score</string>
+    <string name="tracker_score_of_100">%1$s / 100</string>
+    <string name="tracker_no_score">Log a meal to get a score</string>
+    <string name="diet_excellent">Excellent</string>
+    <string name="diet_good">Good</string>
+    <string name="diet_fair">Fair</string>
+    <string name="diet_poor">Poor</string>
+    <string name="tracker_today">Today\'s meals</string>
+    <string name="tracker_empty">No meals logged today. Tap + to add one.</string>
+    <string name="tracker_snacks">Snacks</string>
+    <string name="tracker_kcal">%1$d kcal</string>
+    <string name="tracker_deleted">%1$s deleted</string>
+    <string name="tracker_undo">Undo</string>
+    <string name="tracker_add_meal">Add meal</string>
+    <string name="tracker_edit_meal">Edit meal</string>
+    <string name="tracker_meal_name">Meal name</string>
+    <string name="tracker_meal_type">Meal type</string>
+    <string name="tracker_cost">Cost (₱)</string>
+    <string name="tracker_calories">Calories (optional)</string>
+    <string name="tracker_error_name">Please enter a meal name</string>
+    <string name="tracker_error_calories">Enter a whole number</string>
+    <string name="tracker_error_budget">Enter an amount above 0</string>
+    <string name="tracker_weekly_overview">Weekly overview</string>
+    <string name="tracker_last_7_days">Spending, last 7 days</string>
+    <string name="tracker_average">Daily average</string>
+    <string name="tracker_average_line">Dashed line: daily average. Tap a day for its amount.</string>
+
+    <!-- Profile -->
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_name">Display name</string>
+    <string name="profile_name_error">Please enter a name</string>
+    <string name="profile_stat_saved">Saved recipes</string>
+    <string name="profile_stat_posts">Posts</string>
+    <string name="profile_stat_watched">Streams watched</string>
+    <string name="profile_tab_posts">My Posts</string>
+    <string name="profile_tab_saved">Saved</string>
+    <string name="profile_no_posts">You haven\'t posted yet</string>
+    <string name="profile_no_saved">No saved recipes yet. Tap a heart to save one.</string>
+    <string name="profile_settings">Settings</string>
+    <string name="profile_diet">Dietary preferences</string>
+    <string name="profile_diet_none">None set</string>
+    <string name="profile_budget_daily">Daily budget</string>
+    <string name="profile_budget_weekly">Weekly budget</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="profile_about">About MealMate</string>
+    <string name="profile_version">Version %1$s</string>
+    <string name="profile_about_body">MealMate makes food choices practical and enjoyable.</string>
+    <string name="profile_logout_title">Log out?</string>
+    <string name="profile_logout_message">You\'ll need to log in again to use MealMate.</string>
+    <string name="cd_change_avatar">Change profile photo</string>
+    <string name="diet_vegetarian">Vegetarian</string>
+    <string name="diet_vegan">Vegan</string>
+    <string name="diet_halal">Halal</string>
+    <string name="diet_no_pork">No pork</string>
+    <string name="diet_low_sugar">Low sugar</string>
+    <string name="diet_low_carb">Low carb</string>
+    <string name="diet_dairy_free">Dairy-free</string>
+
     <!-- Placeholder screens -->
     <string name="title_notifications">Notifications</string>
-    <string name="title_create_post">Create</string>
 </resources>

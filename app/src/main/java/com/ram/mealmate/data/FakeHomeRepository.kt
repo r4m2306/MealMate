@@ -1,5 +1,6 @@
 package com.ram.mealmate.data
 
+import com.ram.mealmate.domain.DietScore
 import com.ram.mealmate.domain.FoodItem
 import com.ram.mealmate.domain.LiveStream
 import com.ram.mealmate.domain.MealSummary
@@ -11,16 +12,17 @@ import kotlinx.coroutines.flow.map
 /** In-memory sample data until the Firebase-backed [HomeRepository] exists. */
 class FakeHomeRepository(
     private val tracker: MealTrackerRepository = Repositories.mealTracker,
+    private val foodCast: FoodCastRepository = Repositories.foodCast,
 ) : HomeRepository {
 
     private val unread = MutableStateFlow(true)
 
     override fun getSuggestedFoods(): Flow<List<FoodItem>> = flowOf(SAMPLE_FOODS)
 
-    override fun getLiveStreams(): Flow<List<LiveStream>> = flowOf(SAMPLE_STREAMS)
+    override fun getLiveStreams(): Flow<List<LiveStream>> = foodCast.getLiveStreams()
 
     override fun getMealSummary(): Flow<MealSummary> =
-        tracker.getBudgetLeft().map { SAMPLE_SUMMARY.copy(budgetLeft = it) }
+        tracker.getOverview().map { MealSummary(budgetLeft = it.budgetLeft, dietScore = it.dietScore) }
 
     override fun hasUnreadNotifications(): Flow<Boolean> = unread
 
@@ -36,12 +38,6 @@ class FakeHomeRepository(
             FoodItem(id = "classic-pizza", name = "Classic Pizza", rating = 5, reviewCount = 590),
         )
 
-        val SAMPLE_STREAMS = listOf(
-            LiveStream(id = "live-1", title = "Creamy pasta in 20 minutes"),
-            LiveStream(id = "live-2", title = "Budget adobo night"),
-            LiveStream(id = "live-3", title = "Pizza dough basics"),
-        )
-
-        val SAMPLE_SUMMARY = MealSummary(budgetLeft = 350.0, dietScore = "Good")
+        val SAMPLE_SUMMARY = MealSummary(budgetLeft = 350.0, dietScore = DietScore(70))
     }
 }

@@ -102,6 +102,7 @@ fun OnboardingScreen(
             )
 
             PrimaryOutlinedButton(
+                contentColor = SageGreenDark, // this page is light in both themes
                 text = stringResource(if (isLastPage) R.string.onboarding_get_started else R.string.onboarding_next),
                 onClick = {
                     if (isLastPage) {

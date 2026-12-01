@@ -27,4 +27,10 @@ val OnDark = Color(0xFFE6E6E6)
 // Home screen
 val HomeBackgroundLight = Color(0xFFF2F3F2)
 val StarAmber = Color(0xFFF2B33D)
+// Budget warnings; orange and red are picked to stay apart for color-blind users too.
+val BudgetOrangeLight = Color(0xFFD98200)
+val BudgetRedLight = Color(0xFFB3261E)
+val BudgetOrangeDark = Color(0xFFF2B33D)
+val BudgetRedDark = Color(0xFFE5484D)
+
 val LiveRed = Color(0xFFD93A3A)

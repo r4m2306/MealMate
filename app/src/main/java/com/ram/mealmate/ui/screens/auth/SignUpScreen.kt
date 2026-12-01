@@ -2,7 +2,6 @@ package com.ram.mealmate.ui.screens.auth
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,11 +10,8 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -37,13 +32,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ram.mealmate.R
 import com.ram.mealmate.ui.components.FormErrorBanner
+import com.ram.mealmate.ui.components.LabeledCheckbox
 import com.ram.mealmate.ui.components.MealMateLogo
 import com.ram.mealmate.ui.components.MealMateTextField
 import com.ram.mealmate.ui.components.OrDivider
 import com.ram.mealmate.ui.components.PrimaryOutlinedButton
 import com.ram.mealmate.ui.components.SocialButtonsRow
 import com.ram.mealmate.ui.theme.MealMateTheme
-import com.ram.mealmate.ui.theme.SageGreen
 
 @Composable
 fun SignUpScreen(
@@ -62,6 +57,7 @@ fun SignUpScreen(
         onPasswordChange = viewModel::onPasswordChange,
         onConfirmPasswordChange = viewModel::onConfirmPasswordChange,
         onTermsCheckedChange = viewModel::onTermsCheckedChange,
+        onRememberMeChange = viewModel::onRememberMeChange,
         onTogglePasswordVisibility = viewModel::onTogglePasswordVisibility,
         onToggleConfirmPasswordVisibility = viewModel::onToggleConfirmPasswordVisibility,
         onSignUpClick = viewModel::submit,
@@ -78,6 +74,7 @@ fun SignUpContent(
     onPasswordChange: (String) -> Unit,
     onConfirmPasswordChange: (String) -> Unit,
     onTermsCheckedChange: (Boolean) -> Unit,
+    onRememberMeChange: (Boolean) -> Unit,
     onTogglePasswordVisibility: () -> Unit,
     onToggleConfirmPasswordVisibility: () -> Unit,
     onSignUpClick: () -> Unit,
@@ -160,6 +157,12 @@ fun SignUpContent(
             onCheckedChange = onTermsCheckedChange,
             errorText = state.termsError?.let { stringResource(it) },
         )
+        LabeledCheckbox(
+            text = stringResource(R.string.remember_me),
+            checked = state.rememberMe,
+            onCheckedChange = onRememberMeChange,
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         Spacer(Modifier.height(16.dp))
         state.errorMessage?.let {
@@ -190,24 +193,12 @@ private fun TermsCheckbox(
     errorText: String?,
 ) {
     Column(Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .toggleable(value = checked, onValueChange = onCheckedChange, role = Role.Checkbox),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Checkbox(
-                checked = checked,
-                onCheckedChange = null, // handled by the row so the label is tappable too
-                colors = CheckboxDefaults.colors(checkedColor = SageGreen),
-            )
-            Text(
-                text = stringResource(R.string.terms_agreement),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onBackground,
-                modifier = Modifier.padding(start = 8.dp),
-            )
-        }
+        LabeledCheckbox(
+            text = stringResource(R.string.terms_agreement),
+            checked = checked,
+            onCheckedChange = onCheckedChange,
+            modifier = Modifier.fillMaxWidth(),
+        )
         if (errorText != null) {
             Text(
                 text = errorText,
@@ -226,7 +217,7 @@ private fun SignUpPreview() {
         SignUpContent(
             state = SignUpUiState(),
             onFullNameChange = {}, onEmailChange = {}, onPasswordChange = {},
-            onConfirmPasswordChange = {}, onTermsCheckedChange = {},
+            onConfirmPasswordChange = {}, onTermsCheckedChange = {}, onRememberMeChange = {},
             onTogglePasswordVisibility = {}, onToggleConfirmPasswordVisibility = {},
             onSignUpClick = {}, onFacebookClick = {}, onEmailClick = {},
         )
@@ -243,7 +234,7 @@ private fun SignUpErrorsPreview() {
                 confirmPassword = "123", submitAttempted = true,
             ),
             onFullNameChange = {}, onEmailChange = {}, onPasswordChange = {},
-            onConfirmPasswordChange = {}, onTermsCheckedChange = {},
+            onConfirmPasswordChange = {}, onTermsCheckedChange = {}, onRememberMeChange = {},
             onTogglePasswordVisibility = {}, onToggleConfirmPasswordVisibility = {},
             onSignUpClick = {}, onFacebookClick = {}, onEmailClick = {},
         )

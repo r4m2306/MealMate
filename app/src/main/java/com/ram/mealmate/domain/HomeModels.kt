@@ -16,19 +16,8 @@ data class FoodItem(
     @get:DrawableRes val imageRes: Int? = null,
 )
 
-/**
- * A cooking livestream that is on air right now.
- *
- * @property imageRes thumbnail drawable; null shows the grey placeholder.
- */
-data class LiveStream(
-    val id: String,
-    val title: String,
-    @get:DrawableRes val imageRes: Int? = null,
-)
-
-/** Numbers shown on the Meal Tracker & Budget card. [budgetLeft] is in Philippine pesos. */
+/** Numbers shown on the Meal Tracker & Budget card. [dietScore] is null until a meal is logged. */
 data class MealSummary(
     val budgetLeft: Double,
-    val dietScore: String,
+    val dietScore: DietScore?,
 )

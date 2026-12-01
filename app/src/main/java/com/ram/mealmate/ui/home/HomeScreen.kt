@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ram.mealmate.R
+import com.ram.mealmate.data.FakeFoodCastRepository
 import com.ram.mealmate.data.FakeHomeRepository
 import com.ram.mealmate.domain.FoodItem
 import com.ram.mealmate.domain.LiveStream
@@ -64,15 +65,16 @@ import com.ram.mealmate.domain.MealSummary
 import com.ram.mealmate.ui.components.CompactOutlinedButton
 import com.ram.mealmate.ui.components.FormErrorBanner
 import com.ram.mealmate.ui.components.ImageOrPlaceholder
+import com.ram.mealmate.ui.components.LiveBadge
 import com.ram.mealmate.ui.components.MealMateCard
 import com.ram.mealmate.ui.components.MealMateSearchBar
 import com.ram.mealmate.ui.theme.LiveRed
 import com.ram.mealmate.ui.theme.MealMateTheme
 import com.ram.mealmate.ui.theme.StarAmber
-import com.ram.mealmate.ui.theme.White
 import com.ram.mealmate.ui.theme.accentTextColor
 import com.ram.mealmate.ui.theme.cardSurfaceColor
 import com.ram.mealmate.ui.theme.pageBackgroundColor
+import com.ram.mealmate.ui.tracker.label
 import com.ram.mealmate.ui.util.formatPeso
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emptyFlow
@@ -95,6 +97,7 @@ fun HomeScreen(
     onMealTrackerClick: () -> Unit,
     onFoodClick: (String) -> Unit,
     onFoodCastClick: () -> Unit,
+    onStreamClick: (String) -> Unit,
     bottomBar: @Composable () -> Unit = {},
     scrollToTop: Flow<Unit> = emptyFlow(),
     viewModel: HomeViewModel = viewModel(),
@@ -116,6 +119,7 @@ fun HomeScreen(
         onMealTrackerClick = onMealTrackerClick,
         onFoodClick = onFoodClick,
         onFoodCastClick = onFoodCastClick,
+        onStreamClick = onStreamClick,
         bottomBar = bottomBar,
         listState = listState,
     )
@@ -131,6 +135,7 @@ fun HomeContent(
     onMealTrackerClick: () -> Unit,
     onFoodClick: (String) -> Unit,
     onFoodCastClick: () -> Unit,
+    onStreamClick: (String) -> Unit,
     bottomBar: @Composable () -> Unit = {},
     listState: LazyListState = rememberLazyListState(),
 ) {
@@ -186,7 +191,12 @@ fun HomeContent(
                 FoodsSection(foods = state.visibleFoods, onFoodClick = onFoodClick)
             }
             item(key = "foodcast") {
-                FoodCastCard(streams = state.liveStreams, onClick = onFoodCastClick, modifier = itemModifier)
+                FoodCastCard(
+                    streams = state.liveStreams,
+                    onClick = onFoodCastClick,
+                    onStreamClick = onStreamClick,
+                    modifier = itemModifier,
+                )
             }
         }
     }
@@ -307,7 +317,7 @@ private fun MealTrackerCard(summary: MealSummary?, onClick: () -> Unit, modifier
                 modifier = Modifier.weight(1f),
             )
             Text(
-                text = stringResource(R.string.home_diet_score, summary?.dietScore ?: "—"),
+                text = stringResource(R.string.home_diet_score, summary?.dietScore?.let { stringResource(it.label.label) } ?: "—"),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
                 color = accentTextColor(),
@@ -418,7 +428,12 @@ private fun StarRating(rating: Int) {
 // --- FoodCast ---
 
 @Composable
-private fun FoodCastCard(streams: List<LiveStream>, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun FoodCastCard(
+    streams: List<LiveStream>,
+    onClick: () -> Unit,
+    onStreamClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     MealMateCard(modifier = modifier, onClick = onClick) {
         CardHeader(
             icon = Icons.Outlined.Videocam,
@@ -428,7 +443,9 @@ private fun FoodCastCard(streams: List<LiveStream>, onClick: () -> Unit, modifie
         if (streams.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
             LazyRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(streams, key = { it.id }) { stream -> LiveThumbnail(stream = stream, onClick = onClick) }
+                items(streams, key = { it.id }) { stream ->
+                    LiveThumbnail(stream = stream, onClick = { onStreamClick(stream.id) })
+                }
             }
         }
     }
@@ -447,16 +464,10 @@ private fun LiveThumbnail(stream: LiveStream, onClick: () -> Unit) {
             placeholderIcon = Icons.Outlined.Videocam,
             modifier = Modifier.fillMaxSize(),
         )
-        Text(
-            text = stringResource(R.string.home_live_badge),
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
-            color = White,
-            modifier = Modifier
+        LiveBadge(
+            Modifier
                 .align(Alignment.TopStart)
-                .padding(6.dp)
-                .background(LiveRed, RoundedCornerShape(4.dp))
-                .padding(horizontal = 6.dp, vertical = 1.dp),
+                .padding(6.dp),
         )
     }
 }
@@ -493,7 +504,7 @@ private val previewState = HomeUiState(
     userName = "Ram",
     hasUnreadNotifications = true,
     foods = FakeHomeRepository.SAMPLE_FOODS,
-    liveStreams = FakeHomeRepository.SAMPLE_STREAMS,
+    liveStreams = FakeFoodCastRepository.SAMPLE_STREAMS,
     mealSummary = FakeHomeRepository.SAMPLE_SUMMARY,
 )
 
@@ -501,7 +512,7 @@ private val previewState = HomeUiState(
 @Composable
 private fun HomeScreenPreview() {
     MealMateTheme(darkTheme = false) {
-        HomeContent(previewState, {}, {}, {}, {}, {}, {}, {})
+        HomeContent(previewState, {}, {}, {}, {}, {}, {}, {}, {})
     }
 }
 
@@ -509,7 +520,7 @@ private fun HomeScreenPreview() {
 @Composable
 private fun HomeNoResultsPreview() {
     MealMateTheme(darkTheme = false) {
-        HomeContent(previewState.copy(query = "sushi"), {}, {}, {}, {}, {}, {}, {})
+        HomeContent(previewState.copy(query = "sushi"), {}, {}, {}, {}, {}, {}, {}, {})
     }
 }
 
@@ -517,6 +528,6 @@ private fun HomeNoResultsPreview() {
 @Composable
 private fun HomeDarkPreview() {
     MealMateTheme(darkTheme = true) {
-        HomeContent(previewState, {}, {}, {}, {}, {}, {}, {})
+        HomeContent(previewState, {}, {}, {}, {}, {}, {}, {}, {})
     }
 }

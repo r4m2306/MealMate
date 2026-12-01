@@ -245,13 +245,14 @@ private fun CookAtHomeBanner(budgetLeft: Double?, onClose: () -> Unit) {
 }
 
 @Composable
-private fun RecipeGridCard(
+internal fun RecipeGridCard(
     recipe: CatalogRecipe,
     saved: Boolean,
     onToggleSaved: () -> Unit,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    MealMateCard(onClick = onClick, contentPadding = 10.dp) {
+    MealMateCard(modifier = modifier, onClick = onClick, contentPadding = 10.dp) {
         Box {
             ImageOrPlaceholder(
                 imageRes = recipe.imageRes,

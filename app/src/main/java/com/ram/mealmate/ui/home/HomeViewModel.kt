@@ -3,9 +3,10 @@ package com.ram.mealmate.ui.home
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.ram.mealmate.data.AuthRepository
 import com.ram.mealmate.data.FakeHomeRepository
 import com.ram.mealmate.data.HomeRepository
+import com.ram.mealmate.data.ProfileRepository
+import com.ram.mealmate.data.Repositories
 import com.ram.mealmate.domain.FoodItem
 import com.ram.mealmate.domain.LiveStream
 import com.ram.mealmate.domain.MealSummary
@@ -39,15 +40,14 @@ data class HomeUiState(
 class HomeViewModel(
     // Swap this default for the Firebase implementation when it's ready.
     private val homeRepository: HomeRepository = FakeHomeRepository(),
-    authRepository: AuthRepository = AuthRepository(),
+    profileRepository: ProfileRepository = Repositories.profile,
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(
-        HomeUiState(userName = authRepository.currentUser?.displayName?.trim()?.takeIf { it.isNotEmpty() })
-    )
+    private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     init {
+        observe(profileRepository.getProfile()) { copy(userName = it.name) }
         observe(homeRepository.getSuggestedFoods()) { copy(foods = it) }
         observe(homeRepository.getLiveStreams()) { copy(liveStreams = it) }
         observe(homeRepository.getMealSummary()) { copy(mealSummary = it) }

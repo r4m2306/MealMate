@@ -12,8 +12,11 @@ import kotlinx.coroutines.tasks.await
  * the next app launch until [logout] is called.
  */
 class AuthRepository(
-    private val auth: FirebaseAuth = FirebaseAuth.getInstance(),
+    authProvider: () -> FirebaseAuth = { FirebaseAuth.getInstance() },
 ) {
+    // Lazy, so view models can be created in JVM unit tests, where Firebase isn't initialized.
+    private val auth: FirebaseAuth by lazy(authProvider)
+
     val currentUser: FirebaseUser?
         get() = auth.currentUser
 
@@ -40,6 +43,13 @@ class AuthRepository(
 
     suspend fun sendPasswordReset(email: String): Result<Unit> =
         runCatching { auth.sendPasswordResetEmail(email.trim()).await(); Unit }
+
+    suspend fun updateDisplayName(name: String): Result<Unit> =
+        runCatching {
+            val user = currentUser ?: error("Not signed in")
+            val profile = UserProfileChangeRequest.Builder().setDisplayName(name).build()
+            user.updateProfile(profile).await()
+        }
 
     fun logout() = auth.signOut()
 }

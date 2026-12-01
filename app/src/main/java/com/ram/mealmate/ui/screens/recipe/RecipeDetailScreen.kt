@@ -45,9 +45,8 @@ import com.ram.mealmate.domain.Recipe
 import com.ram.mealmate.ui.components.FormErrorBanner
 import com.ram.mealmate.ui.components.MoodChip
 import com.ram.mealmate.ui.components.PrimaryOutlinedButton
-import com.ram.mealmate.ui.theme.BrownAccent
 import com.ram.mealmate.ui.theme.MealMateTheme
-import com.ram.mealmate.ui.util.formatCost
+import com.ram.mealmate.ui.util.formatPeso
 import com.ram.mealmate.ui.util.formatDate
 
 @Composable
@@ -162,10 +161,10 @@ private fun RecipeBody(recipe: Recipe, deleteError: Int?) {
                 Spacer(Modifier.width(12.dp))
             }
             Text(
-                text = stringResource(R.string.detail_estimated_cost, formatCost(recipe.estimatedCost)),
+                text = stringResource(R.string.detail_estimated_cost, formatPeso(recipe.estimatedCost)),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
-                color = BrownAccent,
+                color = MaterialTheme.colorScheme.secondary,
             )
         }
         recipe.createdAt?.let {

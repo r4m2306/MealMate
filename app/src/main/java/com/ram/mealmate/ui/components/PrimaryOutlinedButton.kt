@@ -13,12 +13,13 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.ram.mealmate.ui.theme.MealMateTheme
 import com.ram.mealmate.ui.theme.SageGreen
-import com.ram.mealmate.ui.theme.SageGreenDark
+import com.ram.mealmate.ui.theme.accentTextColor
 
 /**
  * Full-width outlined button with the MealMate green border (Next / Login / Sign up).
@@ -31,6 +32,7 @@ fun PrimaryOutlinedButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     isLoading: Boolean = false,
+    contentColor: Color = accentTextColor(),
 ) {
     OutlinedButton(
         onClick = { if (!isLoading) onClick() },
@@ -40,7 +42,7 @@ fun PrimaryOutlinedButton(
             .height(52.dp),
         shape = RoundedCornerShape(12.dp),
         border = BorderStroke(1.5.dp, SageGreen),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = SageGreenDark),
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = contentColor),
     ) {
         if (isLoading) {
             CircularProgressIndicator(modifier = Modifier.size(22.dp), color = SageGreen, strokeWidth = 2.dp)

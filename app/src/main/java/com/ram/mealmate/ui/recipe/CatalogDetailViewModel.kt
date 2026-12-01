@@ -13,6 +13,8 @@ import com.ram.mealmate.data.RecipeCatalogRepository
 import com.ram.mealmate.data.Repositories
 import com.ram.mealmate.domain.CatalogRecipe
 import com.ram.mealmate.domain.Ingredient
+import com.ram.mealmate.domain.MealType
+import com.ram.mealmate.domain.RecipeCategory
 import com.ram.mealmate.ui.navigation.Routes
 import com.ram.mealmate.ui.util.toUserMessage
 import kotlinx.coroutines.channels.Channel
@@ -24,6 +26,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.time.LocalTime
 
 /**
  * @property servings chosen on the stepper; null until the recipe loads.
@@ -108,11 +111,30 @@ class CatalogDetailViewModel(
         if (state.isAddingMeal) return
         _uiState.update { it.copy(isAddingMeal = true) }
         viewModelScope.launch {
-            tracker.addMeal(recipe.id, recipe.name, state.servings ?: recipe.servings, state.cost)
+            tracker.addMeal(
+                name = recipe.name,
+                type = mealTypeFor(recipe, LocalTime.now()),
+                cost = state.cost,
+                recipeId = recipe.id,
+            )
                 .onSuccess { _messages.send(R.string.recipe_added_to_tracker) }
                 .onFailure { e -> _messages.send(e.toUserMessage()) }
             _uiState.update { it.copy(isAddingMeal = false) }
         }
+    }
+
+    /** The meal it's time for, unless the recipe is only meant for other meals. */
+    private fun mealTypeFor(recipe: CatalogRecipe, time: LocalTime): MealType {
+        val suitable = recipe.categories.mapNotNull { category ->
+            when (category) {
+                RecipeCategory.Breakfast -> MealType.Breakfast
+                RecipeCategory.Lunch -> MealType.Lunch
+                RecipeCategory.Dinner -> MealType.Dinner
+                RecipeCategory.BudgetFriendly, RecipeCategory.Healthy -> null
+            }
+        }
+        val byTime = MealType.forTime(time)
+        return if (suitable.isEmpty() || byTime in suitable) byTime else suitable.first()
     }
 
     companion object {

@@ -5,6 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ram.mealmate.R
 import com.ram.mealmate.data.AuthRepository
+import com.ram.mealmate.data.Repositories
+import com.ram.mealmate.data.SavedAccount
+import com.ram.mealmate.data.SavedAccountStore
 import com.ram.mealmate.ui.util.toUserMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -12,6 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+/** @property savedEmail the remembered account, offered as a one-tap login; null when there is none. */
 data class LoginUiState(
     val email: String = "",
     val password: String = "",
@@ -19,6 +23,8 @@ data class LoginUiState(
     val emailTouched: Boolean = false,
     val passwordTouched: Boolean = false,
     val submitAttempted: Boolean = false,
+    val rememberMe: Boolean = false,
+    val savedEmail: String? = null,
     val isLoading: Boolean = false,
     @get:StringRes val errorMessage: Int? = null,
     val loggedIn: Boolean = false,
@@ -47,10 +53,56 @@ data class ResetPasswordState(
 
 class LoginViewModel(
     private val authRepository: AuthRepository = AuthRepository(),
+    private val savedAccount: SavedAccountStore = Repositories.savedAccount,
+    private val signIn: suspend (email: String, password: String) -> Result<*> = authRepository::login,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            val email = savedAccount.load()?.email
+            _uiState.update { it.copy(savedEmail = email) }
+        }
+    }
+
+    fun onRememberMeChange(checked: Boolean) = _uiState.update { it.copy(rememberMe = checked) }
+
+    /** Logs in with the remembered account. */
+    fun onContinueAsSaved() {
+        if (_uiState.value.isLoading) return
+        _uiState.update { it.copy(isLoading = true, errorMessage = null) }
+        viewModelScope.launch {
+            // The password is only read now, so it never sits in the UI state.
+            val account = savedAccount.load()
+            if (account == null) {
+                _uiState.update { it.copy(isLoading = false, savedEmail = null) }
+                return@launch
+            }
+            signIn(account.email, account.password)
+                .onSuccess { _uiState.update { it.copy(isLoading = false, loggedIn = true) } }
+                .onFailure { e ->
+                    val message = e.toUserMessage()
+                    _uiState.update { it.copy(isLoading = false, errorMessage = message) }
+                    // The saved password will never work again: fall back to typing it.
+                    if (message in REJECTED_ACCOUNT) {
+                        savedAccount.clear()
+                        _uiState.update {
+                            it.copy(savedEmail = null, email = account.email, password = "", rememberMe = true)
+                        }
+                    }
+                }
+        }
+    }
+
+    fun onForgetSaved() {
+        if (_uiState.value.isLoading) return
+        viewModelScope.launch {
+            savedAccount.clear()
+            _uiState.update { it.copy(savedEmail = null) }
+        }
+    }
 
     fun onEmailChange(value: String) =
         _uiState.update { it.copy(email = value, emailTouched = true, errorMessage = null) }
@@ -68,8 +120,16 @@ class LoginViewModel(
 
         _uiState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
-            authRepository.login(state.email, state.password)
-                .onSuccess { _uiState.update { it.copy(isLoading = false, loggedIn = true) } }
+            signIn(state.email, state.password)
+                .onSuccess {
+                    val email = state.email.trim()
+                    if (state.rememberMe) {
+                        savedAccount.save(SavedAccount(email, state.password))
+                    } else if (email.equals(state.savedEmail, ignoreCase = true)) {
+                        savedAccount.clear()
+                    }
+                    _uiState.update { it.copy(isLoading = false, loggedIn = true) }
+                }
                 .onFailure { e ->
                     _uiState.update { it.copy(isLoading = false, errorMessage = e.toUserMessage()) }
                 }
@@ -112,5 +172,10 @@ class LoginViewModel(
                 )
             }
         }
+    }
+
+    private companion object {
+        val REJECTED_ACCOUNT =
+            setOf(R.string.error_wrong_credentials, R.string.error_user_not_found, R.string.error_user_disabled)
     }
 }

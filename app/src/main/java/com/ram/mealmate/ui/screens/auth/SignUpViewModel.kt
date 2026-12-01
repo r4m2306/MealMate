@@ -4,6 +4,9 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ram.mealmate.data.AuthRepository
+import com.ram.mealmate.data.Repositories
+import com.ram.mealmate.data.SavedAccount
+import com.ram.mealmate.data.SavedAccountStore
 import com.ram.mealmate.ui.util.toUserMessage
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,6 +20,7 @@ data class SignUpUiState(
     val password: String = "",
     val confirmPassword: String = "",
     val termsAccepted: Boolean = false,
+    val rememberMe: Boolean = false,
     val passwordVisible: Boolean = false,
     val confirmPasswordVisible: Boolean = false,
     val fullNameTouched: Boolean = false,
@@ -63,6 +67,7 @@ data class SignUpUiState(
 
 class SignUpViewModel(
     private val authRepository: AuthRepository = AuthRepository(),
+    private val savedAccount: SavedAccountStore = Repositories.savedAccount,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SignUpUiState())
@@ -82,6 +87,8 @@ class SignUpViewModel(
 
     fun onTermsCheckedChange(checked: Boolean) = _uiState.update { it.copy(termsAccepted = checked) }
 
+    fun onRememberMeChange(checked: Boolean) = _uiState.update { it.copy(rememberMe = checked) }
+
     fun onTogglePasswordVisibility() = _uiState.update { it.copy(passwordVisible = !it.passwordVisible) }
 
     fun onToggleConfirmPasswordVisibility() =
@@ -96,7 +103,10 @@ class SignUpViewModel(
         _uiState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
             authRepository.signUp(state.fullName, state.email, state.password)
-                .onSuccess { _uiState.update { it.copy(isLoading = false, signedUp = true) } }
+                .onSuccess {
+                    if (state.rememberMe) savedAccount.save(SavedAccount(state.email.trim(), state.password))
+                    _uiState.update { it.copy(isLoading = false, signedUp = true) }
+                }
                 .onFailure { e ->
                     _uiState.update { it.copy(isLoading = false, errorMessage = e.toUserMessage()) }
                 }

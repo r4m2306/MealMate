@@ -19,7 +19,6 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.ram.mealmate.R
 import com.ram.mealmate.ui.components.MealMateTextField
-import com.ram.mealmate.ui.theme.BrownAccent
 
 /** Asks for an email and sends a Firebase password-reset link to it. */
 @Composable
@@ -63,14 +62,14 @@ fun ForgotPasswordDialog(
         confirmButton = {
             if (state.emailSent) {
                 TextButton(onClick = onDismiss) {
-                    Text(stringResource(R.string.action_ok), color = BrownAccent, fontWeight = FontWeight.Bold)
+                    Text(stringResource(R.string.action_ok), color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
                 }
             } else {
                 TextButton(onClick = onSend, enabled = !state.isSending) {
                     if (state.isSending) {
                         CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                     } else {
-                        Text(stringResource(R.string.reset_send), color = BrownAccent, fontWeight = FontWeight.Bold)
+                        Text(stringResource(R.string.reset_send), color = MaterialTheme.colorScheme.secondary, fontWeight = FontWeight.Bold)
                     }
                 }
             }

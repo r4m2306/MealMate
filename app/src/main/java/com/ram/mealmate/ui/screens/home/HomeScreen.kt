@@ -35,6 +35,9 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -49,11 +52,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ram.mealmate.R
 import com.ram.mealmate.domain.Recipe
+import com.ram.mealmate.ui.components.LogoutDialog
 import com.ram.mealmate.ui.components.MoodChip
 import com.ram.mealmate.ui.components.PrimaryOutlinedButton
-import com.ram.mealmate.ui.theme.BrownAccent
 import com.ram.mealmate.ui.theme.MealMateTheme
-import com.ram.mealmate.ui.util.formatCost
+import com.ram.mealmate.ui.util.formatPeso
 
 /** The signed-in user's own recipe list (Read). */
 @Composable
@@ -65,18 +68,26 @@ fun HomeScreen(
     viewModel: HomeViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    var confirmLogout by rememberSaveable { mutableStateOf(false) }
     HomeContent(
         state = state,
         firstName = viewModel.firstName,
         onAddRecipe = onAddRecipe,
         onRecipeClick = onRecipeClick,
         onRetry = viewModel::retry,
-        onLogout = {
-            viewModel.logout()
-            onLoggedOut()
-        },
+        onLogout = { confirmLogout = true },
         onBack = onBack,
     )
+    if (confirmLogout) {
+        LogoutDialog(
+            onConfirm = {
+                confirmLogout = false
+                viewModel.logout()
+                onLoggedOut()
+            },
+            onDismiss = { confirmLogout = false },
+        )
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -204,10 +215,10 @@ private fun RecipeCard(recipe: Recipe, onClick: () -> Unit) {
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = formatCost(recipe.estimatedCost),
+                    text = formatPeso(recipe.estimatedCost),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
-                    color = BrownAccent,
+                    color = MaterialTheme.colorScheme.secondary,
                 )
             }
             Spacer(Modifier.height(8.dp))

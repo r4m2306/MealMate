@@ -59,7 +59,7 @@ class RecipeViewModel(
     init {
         observe(catalog.getRecipes()) { copy(recipes = it) }
         observe(catalog.getSavedIds()) { copy(savedIds = it) }
-        observe(tracker.getBudgetLeft()) { copy(budgetLeft = it) }
+        observe(tracker.getOverview()) { copy(budgetLeft = it.budgetLeft) }
     }
 
     fun onQueryChange(value: String) = _uiState.update { it.copy(query = value) }

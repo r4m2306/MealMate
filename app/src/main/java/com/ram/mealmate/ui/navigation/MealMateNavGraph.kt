@@ -1,20 +1,16 @@
 package com.ram.mealmate.ui.navigation
 
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -23,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavHostController
@@ -34,7 +31,11 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ram.mealmate.R
 import com.ram.mealmate.data.AuthRepository
+import com.ram.mealmate.ui.foodcast.CreatePostScreen
+import com.ram.mealmate.ui.foodcast.FoodCastScreen
+import com.ram.mealmate.ui.foodcast.LiveViewerScreen
 import com.ram.mealmate.ui.home.HomeScreen
+import com.ram.mealmate.ui.profile.ProfileScreen
 import com.ram.mealmate.ui.recipe.CatalogDetailScreen
 import com.ram.mealmate.ui.recipe.CookingModeScreen
 import com.ram.mealmate.ui.recipe.RecipeScreen
@@ -46,6 +47,7 @@ import com.ram.mealmate.ui.screens.placeholder.PlaceholderScreen
 import com.ram.mealmate.ui.screens.recipe.RecipeDetailScreen
 import com.ram.mealmate.ui.screens.recipe.RecipeEditorScreen
 import com.ram.mealmate.ui.screens.splash.SplashScreen
+import com.ram.mealmate.ui.tracker.MealTrackerScreen
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.filter
@@ -154,6 +156,7 @@ private fun MealMateNavHost(
                 onMealTrackerClick = { navController.navigateToTab(BottomTab.MealTracker) },
                 onFoodClick = { id -> navController.navigateOnce(Routes.catalogDetail(id)) },
                 onFoodCastClick = { navController.navigateToTab(BottomTab.FoodCast) },
+                onStreamClick = { id -> navController.navigateOnce(Routes.foodCastLive(id)) },
                 bottomBar = { Spacer(Modifier.height(bottomNavBarHeight())) },
                 scrollToTop = remember { tabReselected.filter { it == BottomTab.Home }.map {} },
             )
@@ -185,18 +188,52 @@ private fun MealMateNavHost(
             )
         }
 
-        listOf(BottomTab.FoodCast, BottomTab.MealTracker, BottomTab.Profile).forEach { tab ->
-            composable(tab.route) {
-                AboveBottomBar { PlaceholderScreen(stringResource(tab.label)) }
-            }
+        composable(Routes.FOODCAST) {
+            FoodCastScreen(
+                onStreamClick = { id -> navController.navigateOnce(Routes.foodCastLive(id)) },
+                onCreateClick = { navController.navigateOnce(Routes.CREATE_POST) },
+                bottomBar = { Spacer(Modifier.height(bottomNavBarHeight())) },
+                scrollToTop = remember { tabReselected.filter { it == BottomTab.FoodCast }.map {} },
+            )
+        }
+
+        composable(
+            route = Routes.FOODCAST_LIVE,
+            arguments = listOf(navArgument(Routes.ARG_STREAM_ID) { type = NavType.StringType }),
+        ) { entry ->
+            LiveViewerScreen(onClose = { navController.popOnce(entry) })
+        }
+
+        composable(Routes.CREATE_POST) { entry ->
+            val context = LocalContext.current
+            CreatePostScreen(
+                onBack = { navController.popOnce(entry) },
+                onPosted = {
+                    // From Home the feed isn't visible, so say that the post went through.
+                    Toast.makeText(context, R.string.create_posted, Toast.LENGTH_SHORT).show()
+                    navController.popOnce(entry)
+                },
+            )
+        }
+
+        composable(Routes.MEAL_TRACKER) {
+            MealTrackerScreen(
+                bottomBar = { Spacer(Modifier.height(bottomNavBarHeight())) },
+                scrollToTop = remember { tabReselected.filter { it == BottomTab.MealTracker }.map {} },
+            )
+        }
+
+        composable(Routes.PROFILE) {
+            ProfileScreen(
+                onRecipeClick = { id -> navController.navigateOnce(Routes.catalogDetail(id)) },
+                onLoggedOut = { navController.navigateToLoginAfterLogout() },
+                bottomBar = { Spacer(Modifier.height(bottomNavBarHeight())) },
+                scrollToTop = remember { tabReselected.filter { it == BottomTab.Profile }.map {} },
+            )
         }
 
         composable(Routes.NOTIFICATIONS) {
             PlaceholderScreen(stringResource(R.string.title_notifications), onBack = { navController.popBackStack() })
-        }
-
-        composable(Routes.CREATE_POST) {
-            PlaceholderScreen(stringResource(R.string.title_create_post), onBack = { navController.popBackStack() })
         }
 
         composable(
@@ -250,19 +287,6 @@ private fun NavHostController.navigateOnce(route: String) = navigate(route) { la
 /** Leave [entry]'s screen; ignored once it's already leaving, so a double-tap can't pop two screens. */
 private fun NavHostController.popOnce(entry: NavBackStackEntry) {
     if (currentBackStackEntry?.id == entry.id) popBackStack()
-}
-
-/** Keeps a tab's content clear of the bottom bar. */
-@Composable
-private fun AboveBottomBar(content: @Composable () -> Unit) {
-    val padding = PaddingValues(bottom = bottomNavBarHeight())
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(padding)
-            .consumeWindowInsets(padding),
-    ) { content() }
 }
 
 /**

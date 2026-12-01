@@ -16,12 +16,17 @@ object Routes {
     /** The signed-in user's own recipe list. */
     const val MY_RECIPES = "my_recipes"
 
-    // Placeholder destinations until their screens are built.
     const val FOODCAST = "foodcast"
+    const val CREATE_POST = "create_post"
     const val MEAL_TRACKER = "meal_tracker"
     const val PROFILE = "profile"
+
+    /** Full-screen viewer of one livestream. */
+    const val ARG_STREAM_ID = "streamId"
+    const val FOODCAST_LIVE = "foodcast_live/{$ARG_STREAM_ID}"
+
+    // Placeholder destinations until their screens are built.
     const val NOTIFICATIONS = "notifications"
-    const val CREATE_POST = "create_post"
 
     const val ARG_RECIPE_ID = "recipeId"
     const val RECIPE_DETAIL = "recipe/{$ARG_RECIPE_ID}"
@@ -38,6 +43,8 @@ object Routes {
     fun recipes(cookAtHome: Boolean = false) = "recipes?$ARG_COOK_AT_HOME=$cookAtHome"
 
     fun catalogDetail(recipeId: String) = "recipe_detail/$recipeId"
+
+    fun foodCastLive(streamId: String) = "foodcast_live/$streamId"
 
     fun cookingMode(recipeId: String) = "cooking/$recipeId"
 
