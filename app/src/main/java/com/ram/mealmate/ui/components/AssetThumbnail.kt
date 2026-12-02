@@ -22,6 +22,13 @@ fun recipeThumbnailAsset(recipeId: String): String? = when (recipeId) {
     "chicken-creamy-pasta" -> "thumbnails/thumbnail_chicken_creamy_pasta.png"
     "chicken-creamy-pasta-burger" -> "thumbnails/thumbnail_chicken_pasta_burger.png"
     "classic-pizza" -> "thumbnails/thumbnail_classic_pizza.png"
+    "chicken-adobo" -> "thumbnails/thumbnail_chicken_adobo.png"
+    "sinigang-na-baboy" -> "thumbnails/thumbnail_sinigang_na_baboy.png"
+    "tapsilog" -> "thumbnails/thumbnail_tapsilog.png"
+    "pancit-canton" -> "thumbnails/thumbnail_pancit_canton.png"
+    "ginisang-monggo" -> "thumbnails/thumbnail_ginisang_monggo.png"
+    "champorado" -> "thumbnails/thumbnail_champorado.png"
+    "kare-kare" -> "thumbnails/thumbnail_kare_kare.png"
     else -> null
 }
 
