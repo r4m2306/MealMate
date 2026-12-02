@@ -69,7 +69,8 @@ import com.ram.mealmate.domain.Ingredient
 import com.ram.mealmate.domain.RecipeReview
 import com.ram.mealmate.ui.components.CompactFilledButton
 import com.ram.mealmate.ui.components.CompactOutlinedButton
-import com.ram.mealmate.ui.components.ImageOrPlaceholder
+import com.ram.mealmate.ui.components.AssetThumbnail
+import com.ram.mealmate.ui.components.recipeThumbnailAsset
 import com.ram.mealmate.ui.components.MealMateCard
 import com.ram.mealmate.ui.theme.Charcoal
 import com.ram.mealmate.ui.theme.MealMateTheme
@@ -185,8 +186,8 @@ private fun RecipeBody(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item(key = "image") {
-            ImageOrPlaceholder(
-                imageRes = recipe.imageRes,
+            AssetThumbnail(
+                assetPath = recipeThumbnailAsset(recipe.id),
                 placeholderIcon = Icons.Outlined.Restaurant,
                 modifier = itemModifier
                     .fillMaxWidth()

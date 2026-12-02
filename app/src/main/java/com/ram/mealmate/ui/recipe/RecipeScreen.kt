@@ -54,7 +54,8 @@ import com.ram.mealmate.data.FakeRecipeCatalogRepository
 import com.ram.mealmate.domain.CatalogRecipe
 import com.ram.mealmate.domain.RecipeCategory
 import com.ram.mealmate.ui.components.FormErrorBanner
-import com.ram.mealmate.ui.components.ImageOrPlaceholder
+import com.ram.mealmate.ui.components.AssetThumbnail
+import com.ram.mealmate.ui.components.recipeThumbnailAsset
 import com.ram.mealmate.ui.components.MealMateCard
 import com.ram.mealmate.ui.components.MealMateSearchBar
 import com.ram.mealmate.ui.theme.MealMateTheme
@@ -254,8 +255,8 @@ internal fun RecipeGridCard(
 ) {
     MealMateCard(modifier = modifier, onClick = onClick, contentPadding = 10.dp) {
         Box {
-            ImageOrPlaceholder(
-                imageRes = recipe.imageRes,
+            AssetThumbnail(
+                assetPath = recipeThumbnailAsset(recipe.id),
                 placeholderIcon = Icons.Outlined.Restaurant,
                 modifier = Modifier
                     .fillMaxWidth()

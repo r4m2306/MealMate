@@ -64,7 +64,9 @@ import com.ram.mealmate.domain.LiveStream
 import com.ram.mealmate.domain.MealSummary
 import com.ram.mealmate.ui.components.CompactOutlinedButton
 import com.ram.mealmate.ui.components.FormErrorBanner
+import com.ram.mealmate.ui.components.AssetThumbnail
 import com.ram.mealmate.ui.components.ImageOrPlaceholder
+import com.ram.mealmate.ui.components.recipeThumbnailAsset
 import com.ram.mealmate.ui.components.LiveBadge
 import com.ram.mealmate.ui.components.MealMateCard
 import com.ram.mealmate.ui.components.MealMateSearchBar
@@ -384,8 +386,8 @@ private fun NoFoodsFound(modifier: Modifier = Modifier) {
 @Composable
 private fun FoodCard(food: FoodItem, onClick: () -> Unit) {
     MealMateCard(modifier = Modifier.width(FoodCardWidth), onClick = onClick, contentPadding = 10.dp) {
-        ImageOrPlaceholder(
-            imageRes = food.imageRes,
+        AssetThumbnail(
+            assetPath = recipeThumbnailAsset(food.id),
             placeholderIcon = Icons.Outlined.Restaurant,
             modifier = Modifier
                 .fillMaxWidth()
